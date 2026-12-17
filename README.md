@@ -23,13 +23,13 @@ The quick start hasn't been written yet (contributions are welcome!). The quick 
 
 ### Rust tests
 
-Run `bin/test -c` to rebuild the sibling `purust` compiler, clear this package's
-caches, generate fresh TAST and Rust with `--threaded`, and run the tests.
-`bin/test` skips the compiler rebuild. Both builds use the compiler's local
-Spago dependency. The sibling TAST-enabled PureScript fork is selected
-automatically; `PURS=/path/to/purs` overrides it.
+Run `./bin/test` to compile and execute the PureScript and Rust FFI test suite
+with `purust` and Cargo (multi-threaded `Arc` + Tokio mode is auto-detected from
+`Effect.Aff` / `Effect.AVar`). Pass `-c` (`./bin/test -c`) to clear this
+package's `.spago` and `.cache` first, or set `PURUST_BIN=/path/to/purust` to
+select another compiler binary.
 
-The suite preserves all 16 `gopurs-avar` tests unchanged. Eight additional
+The suite preserves all 16 upstream AVar tests unchanged. Eight additional
 PureScript checks cover status transitions, FIFO ordering, read broadcasts,
 reentrant callbacks, cancellation, kill, callback errors and effect replay.
 Two Rust tests check that cancellation releases captured callbacks and queued

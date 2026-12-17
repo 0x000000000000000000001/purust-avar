@@ -1,10 +1,8 @@
 .*
-!.npmrc
 !.gitignore
 !.github
 !.editorconfig
 !.tidyrc.json
-!.eslintrc.json
 
 output
 output.bak
@@ -14,3 +12,8 @@ bower_components
 node_modules
 package-lock.json
 *.lock
+
+.spago/
+.cache/
+.DS_Store
+tmp/
