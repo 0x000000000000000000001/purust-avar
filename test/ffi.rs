@@ -27,7 +27,7 @@ fn canceled_waiters_release_callbacks_and_values() {
         let var = new_var(if queue == 0 { Some(Value::Unit) } else { None });
         let marker = Arc::new(());
         let callback_weak = Arc::downgrade(&marker);
-        let callback = Func1::Shared(Arc::new(move |_: Arc<Either>| {
+        let callback = Func1::Shared(Arc::new(move |_| {
             std::hint::black_box(&marker);
             noop()
         }));
@@ -90,7 +90,7 @@ fn concurrent_producers_and_consumers_deliver_each_value_once() {
             for _ in 0..EACH {
                 let (sender, receiver) = mpsc::channel();
                 let reentrant = var.clone();
-                let callback = Func1::Shared(Arc::new(move |result: Arc<Either>| {
+                let callback = Func1::Shared(Arc::new(move |result: perceus_ptr::PerceusPtr<Either>| {
                     let sender = sender.clone();
                     let reentrant = reentrant.clone();
                     Value::Func1(Func1::Shared(Arc::new(move |_| {
@@ -121,7 +121,7 @@ fn concurrent_producers_and_consumers_deliver_each_value_once() {
             gate.wait();
             for index in 0..EACH {
                 let (sender, receiver) = mpsc::channel();
-                let callback = Func1::Shared(Arc::new(move |result: Arc<Either>| {
+                let callback = Func1::Shared(Arc::new(move |result: perceus_ptr::PerceusPtr<Either>| {
                     let sender = sender.clone();
                     Value::Func1(Func1::Shared(Arc::new(move |_| {
                         assert!(matches!(result.as_ref(), Either::Right(Value::Unit)));
